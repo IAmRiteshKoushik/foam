@@ -1,0 +1,49 @@
+/* CONFIG :begins */
+generate package="db" out="internal/db" dialect="postgresql"
+
+// Specific go-imports to be used as type-overrides.
+go-import "uuid" "github.com/google/uuid"
+
+// Global type overrides. This replaces all default types of the generetor.
+type-overrides {
+  type "uuid" go-type="pgtype.UUID"
+}
+
+/* SCHEMA :begins */
+// 1. enum types are to generate application-level code.
+enum "InputType" {
+  value "text"
+  value "number"
+  value "checkbox"
+  value "select"
+}
+
+// 2. Each model maps to a PostgreSQL table. No support for other SQL dialects.
+// The model name becomes an exported Go type. For example forms becomes Forms.
+// if `table=` is omitted, Foam used the model name verbatim as the SQL table
+// name. Use `table=` to give the Go model and SQL table different nams.
+// Use `schema=` to specify the PostgreSQL schema, defaults to "public".
+//
+// 3. Write field names in PascalCase. Foam uses the same as generated Go names
+// and derives snake_case SQL column names, such as WorkspaceID to workspace_id.
+// Use `column=` to specify an exact SQL column name.
+//
+// 4. Each field declares a logical type. Foam supplies the default Go type 
+// from it's code generator. A global type-override changes the default. A 
+// field's `go-type=` takes precedence for local overrides.
+// Use nullable=#true for column that can contain an SQL NULL.
+//
+// 5. Use `role=` for special behavior. The "revision" role checks and 
+// increments version on mutation. The "soft-delete" role marks rows deleted and 
+// hides them from normal reads. Further roles can be introduced for handling 
+// special cases.
+model "Form" schema="public" table="forms" {
+    // Go field   Foam type
+    ID            "uuid"        column="form_id"
+    WorkspaceID   "uuid"
+    Data          "jsonb"
+    CreatedAt     "timestamptz"
+    Version       "int"         role="revision"
+    DeletedAt     "timestamptz" role="soft-delete" nullable=#true
+}
+/* SCHEMA :ends */
