@@ -1,9 +1,9 @@
 package main
 
 import (
-	"github.com/IAmRiteshKoushik/foam/cli"
+	"github.com/IAmRiteshKoushik/foam/cmd"
 )
 
 func main() {
-	cli.Execute()
+	cmd.Execute()
 }
