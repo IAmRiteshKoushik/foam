@@ -1,4 +1,4 @@
-package cli
+package cmd
 
 import (
 	"fmt"
@@ -9,9 +9,12 @@ import (
 
 var rootCmd = &cobra.Command{
 	Use:     "foam",
-	Short:   "",
+	Short:   "An ORM for schemaless data in PostgreSQL",
 	Version: Version,
-	Long:    ``,
+	Long: `Foam is an ORM for schemaless data in PostgreSQL.
+
+It is designed to generate Go query code from declarative model definitions
+and support secondary indexes that can be added as needed.`,
 	Run: func(cmd *cobra.Command, args []string) {
 		fmt.Printf("Running foam version: %s\n", Version)
 	},
